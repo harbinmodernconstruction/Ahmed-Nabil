@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found</title>
+<p>Page not found. <a href="/Ahmed-Nabil/">Go to Ahmed Youssef’s website</a></p>
+<script>
+var p = location.pathname, m = p.match(/^\/ahmed-nabil(?=\/|$)/i);
+if (m && m[0] !== '/Ahmed-Nabil') {
+  location.replace('/Ahmed-Nabil' + (p.slice(m[0].length) || '/') + location.search + location.hash);
+}
+</script>
