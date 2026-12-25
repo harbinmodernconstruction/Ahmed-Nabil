@@ -4,8 +4,32 @@
 <title>Page not found</title>
 <p>Page not found. <a href="/Ahmed-Nabil/">Go to Ahmed Youssef’s website</a></p>
 <script>
-var p = location.pathname, m = p.match(/^\/ahmed-nabil(?=\/|$)/i);
-if (m && m[0] !== '/Ahmed-Nabil') {
-  location.replace('/Ahmed-Nabil' + (p.slice(m[0].length) || '/') + location.search + location.hash);
-}
+(function () {
+  var canonicalPrefix = '/Ahmed-Nabil';
+  var p = location.pathname;
+  var m = p.match(/^\/ahmed-nabil(?=\/|$)/i);
+
+  // Prevent redirect loops if 404.html is served again after a rewrite.
+  if (sessionStorage.getItem('gh_404_redirected') === p) {
+    sessionStorage.removeItem('gh_404_redirected');
+    return;
+  }
+
+  // 1. Normalize wrong casing on /ahmed-nabil/... -> /Ahmed-Nabil/...
+  if (m && m[0] !== canonicalPrefix) {
+    var rest = p.slice(m[0].length) || '/';
+    var target = canonicalPrefix + rest + location.search + location.hash;
+    sessionStorage.setItem('gh_404_redirected', new URL(target, location.origin).pathname);
+    location.replace(target);
+    return;
+  }
+
+  // 2. Optional: if you are using client-side routing under /Ahmed-Nabil/
+  // and want unknown subpaths to fall back to /Ahmed-Nabil/, uncomment below:
+  // if (p.indexOf(canonicalPrefix + '/') === 0 && p !== canonicalPrefix + '/') {
+  //   var fallback = canonicalPrefix + '/' + location.search + location.hash;
+  //   sessionStorage.setItem('gh_404_redirected', canonicalPrefix + '/');
+  //   location.replace(fallback);
+  // }
+})();
 </script>
