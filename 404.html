@@ -9,9 +9,7 @@
   var p = location.pathname;
   var m = p.match(/^\/ahmed-nabil(?=\/|$)/i);
 
-  if (!m || m[0] === canonical) {
-    return;
-  }
+  if (!m || m[0] === canonical) return;
 
   var rest = p.slice(m[0].length) || '/';
   var target = canonical + rest + location.search + location.hash;
